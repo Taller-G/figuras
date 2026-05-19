@@ -1,0 +1,16 @@
+<div class="collections-page">
+  <div class="page-header">
+    <h1>My Collections</h1>
+    <button mat-raised-button color="primary" (click)="onCreateCollection()">
+      <mat-icon>add</mat-icon>
+      Create Collection
+    </button>
+  </div>
+
+  <div class="collections-content">
+    <app-collection-list 
+      [collections]="collections" 
+      [loading]="loading">
+    </app-collection-list>
+  </div>
+</div>

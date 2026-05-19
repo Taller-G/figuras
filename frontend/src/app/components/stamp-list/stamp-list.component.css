@@ -1,0 +1,35 @@
+.stamp-list {
+  width: 100%;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.no-stamps {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.no-stamps mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  color: #ccc;
+}
+
+.no-stamps h3 {
+  margin-bottom: 8px;
+  color: #999;
+}
+
+.no-stamps p {
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.5;
+}

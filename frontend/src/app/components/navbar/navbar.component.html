@@ -1,0 +1,20 @@
+<mat-toolbar color="primary">
+  <span>{{ title }}</span>
+  
+  <span class="spacer"></span>
+  
+  <button mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <mat-icon>home</mat-icon>
+    Home
+  </button>
+  
+  <button mat-button routerLink="/stamps" routerLinkActive="active">
+    <mat-icon>collections_bookmark</mat-icon>
+    Stamps
+  </button>
+  
+  <button mat-button routerLink="/collections" routerLinkActive="active">
+    <mat-icon>folder</mat-icon>
+    Collections
+  </button>
+</mat-toolbar>

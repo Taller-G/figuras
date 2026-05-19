@@ -1,0 +1,60 @@
+<div class="collection-list">
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && collections.length === 0" class="no-collections">
+    <mat-icon>folder_open</mat-icon>
+    <h3>No collections found</h3>
+    <p>Create your first collection to organize your stamps.</p>
+  </div>
+
+  <div *ngIf="!loading && collections.length > 0" class="collection-grid">
+    <mat-card 
+      *ngFor="let collection of collections; trackBy: trackByCollectionId" 
+      class="collection-card">
+      
+      <mat-card-header>
+        <div mat-card-avatar class="collection-avatar">
+          <mat-icon>folder</mat-icon>
+        </div>
+        <mat-card-title>{{ collection.name }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ collection.stampCount }} stamp{{ collection.stampCount !== 1 ? 's' : '' }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="collection-info">
+          <div class="info-item">
+            <mat-icon>visibility</mat-icon>
+            <span>{{ collection.isPublic ? 'Public' : 'Private' }}</span>
+          </div>
+          
+          <div class="info-item">
+            <mat-icon>schedule</mat-icon>
+            <span>Created {{ collection.createdAt | date:'shortDate' }}</span>
+          </div>
+        </div>
+
+        <p *ngIf="collection.description" class="collection-description">
+          {{ collection.description }}
+        </p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button color="primary">
+          <mat-icon>visibility</mat-icon>
+          View Collection
+        </button>
+        <button mat-button>
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+        <button mat-icon-button>
+          <mat-icon>more_vert</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

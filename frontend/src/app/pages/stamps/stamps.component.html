@@ -1,0 +1,131 @@
+<div class="stamps-page">
+  <div class="page-header">
+    <h1>Stamp Collection</h1>
+    <button mat-raised-button color="primary">
+      <mat-icon>add</mat-icon>
+      Add New Stamp
+    </button>
+  </div>
+
+  <!-- Search Form -->
+  <mat-card class="search-card">
+    <mat-card-header>
+      <mat-card-title>Search Stamps</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Stamp Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter stamp name">
+          </mat-form-field>
+          
+          <mat-form-field>
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="country" placeholder="Enter country">
+          </mat-form-field>
+          
+          <mat-form-field>
+            <mat-label>Specific Year</mat-label>
+            <input matInput type="number" formControlName="year" placeholder="e.g. 1840">
+          </mat-form-field>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Year From</mat-label>
+            <input matInput type="number" formControlName="minYear" placeholder="e.g. 1840">
+          </mat-form-field>
+          
+          <mat-form-field>
+            <mat-label>Year To</mat-label>
+            <input matInput type="number" formControlName="maxYear" placeholder="e.g. 2024">
+          </mat-form-field>
+          
+          <mat-form-field>
+            <mat-label>Collection Status</mat-label>
+            <mat-select formControlName="isInCollection">
+              <mat-option value="">All</mat-option>
+              <mat-option [value]="true">In Collection</mat-option>
+              <mat-option [value]="false">Not in Collection</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Catalog Number</mat-label>
+            <input matInput formControlName="catalogNumber" placeholder="Enter catalog number">
+          </mat-form-field>
+        </div>
+        
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit">
+            <mat-icon>search</mat-icon>
+            Search
+          </button>
+          <button mat-button type="button" (click)="onClearSearch()">
+            <mat-icon>clear</mat-icon>
+            Clear
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ error }}
+  </div>
+
+  <!-- Results -->
+  <div *ngIf="!loading && !error">
+    <div class="results-header">
+      <p>Found {{ totalItems }} stamps</p>
+    </div>
+
+    <div *ngIf="stamps.length === 0" class="no-results">
+      <mat-icon>search_off</mat-icon>
+      <h3>No stamps found</h3>
+      <p>Try adjusting your search criteria</p>
+    </div>
+
+    <div *ngIf="stamps.length > 0" class="stamp-grid">
+      <app-stamp-card 
+        *ngFor="let stamp of stamps" 
+        [stamp]="stamp">
+      </app-stamp-card>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="totalPages > 1" class="pagination">
+      <button 
+        mat-icon-button 
+        [disabled]="currentPage === 1"
+        (click)="onPageChange(currentPage - 1)">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      <button 
+        *ngFor="let page of getPaginationArray()"
+        mat-button
+        [class.active]="page === currentPage"
+        (click)="onPageChange(page)">
+        {{ page }}
+      </button>
+
+      <button 
+        mat-icon-button 
+        [disabled]="currentPage === totalPages"
+        (click)="onPageChange(currentPage + 1)">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

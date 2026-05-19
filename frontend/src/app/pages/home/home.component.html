@@ -1,0 +1,58 @@
+<div class="hero-section">
+  <h1>Welcome to Estampillas</h1>
+  <p class="hero-subtitle">Your comprehensive stamp collection management platform</p>
+  
+  <div class="hero-actions">
+    <button mat-raised-button color="primary" routerLink="/stamps">
+      <mat-icon>collections_bookmark</mat-icon>
+      Browse Stamps
+    </button>
+    <button mat-raised-button color="accent" routerLink="/collections">
+      <mat-icon>folder</mat-icon>
+      View Collections
+    </button>
+  </div>
+</div>
+
+<div class="features-section">
+  <h2>Features</h2>
+  <div class="features-grid">
+    <mat-card *ngFor="let feature of features" class="feature-card">
+      <mat-card-content>
+        <div class="feature-icon">
+          <mat-icon>{{ feature.icon }}</mat-icon>
+        </div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div class="getting-started-section">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Getting Started</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ol class="getting-started-steps">
+        <li>
+          <strong>Add Your First Stamp:</strong>
+          Click on "Browse Stamps" and use the add button to create your first stamp entry.
+        </li>
+        <li>
+          <strong>Create a Collection:</strong>
+          Organize your stamps by creating themed collections in the Collections section.
+        </li>
+        <li>
+          <strong>Explore and Search:</strong>
+          Use the advanced search features to find specific stamps or browse by category.
+        </li>
+        <li>
+          <strong>Track Your Collection:</strong>
+          Monitor the growth and value of your stamp collection over time.
+        </li>
+      </ol>
+    </mat-card-content>
+  </mat-card>
+</div>
